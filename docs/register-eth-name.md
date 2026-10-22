@@ -2,9 +2,9 @@
 
 Registering a name takes about three minutes in the [ENS App](https://app.ens.domains/). The process uses two wallet transactions with a 60-second wait between them. You need ETH on Ethereum Mainnet for the registration fee and network gas; ENS does not charge an additional transaction fee.
 
-## Register `noblport.eth`
+## NoblePort ENS name: `nobleport.eth`
 
-Open [`noblport.eth` in the official ENS App](https://app.ens.domains/noblport.eth), select **Connect**, and connect the wallet that should own the name. Confirm that the app shows the exact spelling `noblport.eth` and that it is available before proceeding with the steps below.
+The application default and `.env.example` use `nobleport.eth`. Review [`nobleport.eth` in the official ENS App](https://app.ens.domains/nobleport.eth) and confirm the exact spelling. Configuration and documentation do not establish availability or ownership, or authorize registration, wallet transactions, or production deployment. Any registration requires separate human authorization and applicable legal review; verify the current name status and intended owner before following the generic steps below.
 
 Registration cannot be completed by this repository or by an automated assistant: the owner must approve both Mainnet transactions in their wallet and pay the quoted registration fee and gas. Never paste a seed phrase or private key into the repository, a support conversation, or an AI prompt.
 

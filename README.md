@@ -141,7 +141,7 @@ See `docs/verification-readiness.md` for the truth-first status table and the ev
 
 ### ENS name setup
 
-To connect a wallet and register `noblport.eth`, use the [official ENS App registration link](https://app.ens.domains/noblport.eth). For the two-transaction flow, pricing, browser-safety notes, and troubleshooting, see [Register a `.eth` name](docs/register-eth-name.md).
+The configured NoblePort ENS name is `nobleport.eth`; review the exact name in the [official ENS App](https://app.ens.domains/nobleport.eth). For the registration reference, human-approval requirements, pricing, browser-safety notes, and troubleshooting, see [Register a `.eth` name](docs/register-eth-name.md). These configuration defaults and instructions do not verify ownership or availability and do not authorize registration or wallet transactions.
 
 ### For Investors
 
