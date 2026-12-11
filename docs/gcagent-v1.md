@@ -29,3 +29,14 @@ No transcript, no task. No task, no audit log. No audit log, no field action.
 2. Configure `GCAGENT_API_TOKENS`, `N8N_WEBHOOK_URL`, and `SLACK_SIGNING_SECRET` from a secret manager.
 3. Keep local `.env` files untracked; use `.env.example` only as a template.
 4. Run the API with `uvicorn api.main:app --host 0.0.0.0 --port 8000`.
+
+### Authentication boundaries
+
+Send an opaque bearer token to the GCagent routes. The server compares it
+against the comma-separated GCAGENT_API_TOKENS list. Rotate by adding a new
+token, restarting the service, switching clients, then removing the old
+token and restarting. There is no login, refresh token or per-user role
+in this dependency. The Slack events endpoint checks the raw signed body
+and accepts timestamps within five minutes. The separate GitHub deployment
+router is not mounted by api/main.py. If mounted, it requires a signed push
+for an allowed repository and the exact configured branch or tag.

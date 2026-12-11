@@ -316,7 +316,7 @@ async def require_gcagent_auth(authorization: str = Header(default="")) -> str:
         )
     scheme, _, token = authorization.partition(" ")
     valid = scheme.lower() == "bearer" and any(
-        hmac.compare_digest(token, expected) for expected in configured_tokens
+        hmac.compare_digest(token.encode(), expected.encode()) for expected in configured_tokens
     )
     if not valid:
         raise HTTPException(
@@ -423,7 +423,7 @@ def verify_slack_signature(body: bytes, timestamp: str, signature: str) -> None:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Slack signing secret is not configured",
         )
-    if not timestamp.isdigit():
+    if not (timestamp.isascii() and timestamp.isdigit() and len(timestamp) <= 12):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid Slack signature timestamp",
@@ -441,7 +441,7 @@ def verify_slack_signature(body: bytes, timestamp: str, signature: str) -> None:
         base,
         hashlib.sha256,
     ).hexdigest()
-    if not hmac.compare_digest(expected, signature):
+    if not signature.isascii() or not hmac.compare_digest(expected, signature):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid Slack signature",
